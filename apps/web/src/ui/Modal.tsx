@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { m } from '../i18n/messages';
+import { CloseIcon } from './icons';
 
 interface ModalProps {
   title: string;
@@ -73,7 +74,7 @@ export function Modal({ title, onClose, children }: ModalProps) {
             aria-label={m.close}
             onClick={onClose}
           >
-            ✕
+            <CloseIcon />
           </button>
         </div>
         {children}

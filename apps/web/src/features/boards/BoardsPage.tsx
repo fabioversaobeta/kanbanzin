@@ -8,6 +8,7 @@ import { useAuth } from '../auth/AuthContext';
 import { boardBackground } from './boardColors';
 import { ColorPicker } from './ColorPicker';
 import { useBoards, useCreateBoard } from './queries';
+import { PlusIcon, UserIcon } from '../../ui/icons';
 
 export function TopBar({ children }: { children?: React.ReactNode }) {
   const { user, logout } = useAuth();
@@ -18,7 +19,7 @@ export function TopBar({ children }: { children?: React.ReactNode }) {
       {children}
       <Link to="/account" className="btn btn-ghost btn-small" title={user?.email}>
         <span className="hide-mobile">{user?.name ?? m.boards.account}</span>
-        <span aria-hidden="true">👤</span>
+        <UserIcon />
       </Link>
       <button type="button" className="btn btn-small" onClick={() => void logout()}>
         {m.auth.signOut}
@@ -116,7 +117,9 @@ export function BoardsPage() {
                 className="board-tile board-tile-new"
                 onClick={() => setCreating(true)}
               >
-                <span>＋ {m.boards.newBoard}</span>
+                <span className="tile-new-label">
+                  <PlusIcon /> {m.boards.newBoard}
+                </span>
               </button>
             </div>
           </>

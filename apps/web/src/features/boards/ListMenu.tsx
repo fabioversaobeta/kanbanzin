@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { MoreIcon } from '../../ui/icons';
 
 export interface ListMenuAction {
   label: string;
@@ -49,7 +50,7 @@ export function ListMenu({ label, actions }: ListMenuProps) {
         aria-haspopup="menu"
         onClick={() => setOpen((value) => !value)}
       >
-        <span aria-hidden="true">⋯</span>
+        <MoreIcon />
       </button>
       {open ? (
         <div className="list-menu-panel glass" role="menu" aria-label={label}>
