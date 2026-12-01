@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import type { Card, CardUpdate } from '../../api/types';
 import { m } from '../../i18n/messages';
+import { CalendarIcon } from '../../ui/icons';
 
 /**
  * Front-end half of a superpower. The API decides which superpowers exist and are enabled on a
@@ -33,7 +34,7 @@ function DueBadge({ card }: { card: Card }) {
     status === 'late' ? 'badge badge-late' : status === 'soon' ? 'badge badge-soon' : 'badge';
   return (
     <span className={className} title={m.superpowers.dueDate}>
-      🗓 {dateFormat.format(new Date(card.dueAt))}
+      <CalendarIcon /> {dateFormat.format(new Date(card.dueAt))}
       {status === 'late' ? ` · ${m.superpowers.late}` : ''}
     </span>
   );

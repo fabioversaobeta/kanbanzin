@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { PlusIcon } from '../../ui/icons';
 
 interface ComposerProps {
   openLabel: string;
@@ -48,7 +49,7 @@ export function Composer({
         className={`btn btn-ghost add-btn ${className ?? ''}`}
         onClick={() => setOpen(true)}
       >
-        ＋ {openLabel}
+        <PlusIcon /> {openLabel}
       </button>
     );
   }

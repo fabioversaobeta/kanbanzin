@@ -4,6 +4,7 @@ import { API_URL } from '../../api/http';
 import type { PersonalToken } from '../../api/types';
 import { errorMessage, m } from '../../i18n/messages';
 import { Field } from '../../ui/Field';
+import { DownloadIcon } from '../../ui/icons';
 import { AppBackground, LegalLinks } from '../../ui/layout';
 import { useAuth } from '../auth/AuthContext';
 import { TopBar } from '../boards/BoardsPage';
@@ -285,7 +286,7 @@ function PrivacySection() {
         <p style={{ color: 'var(--text-soft)' }}>{m.account.privacyText}</p>
         <FeedbackAlert feedback={feedback} />
         <button type="button" className="btn" onClick={() => void download()}>
-          ⬇ {m.account.export}
+          <DownloadIcon /> {m.account.export}
         </button>
       </section>
       <section className="glass card-panel danger-zone">

@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ApiError } from '../../api/http';
 import { errorMessage, m } from '../../i18n/messages';
 import { ConfirmDialog } from '../../ui/Modal';
+import { ArrowLeftIcon, BoltIcon, PaletteIcon, TrashIcon } from '../../ui/icons';
 import { AppBackground, FullPageSpinner } from '../../ui/layout';
 import { enabledModules, KNOWN_SUPERPOWERS, superpowerCopy } from '../superpowers/registry';
 import { TopBar } from './BoardsPage';
@@ -101,20 +102,20 @@ export function BoardPage() {
     <AppBackground background={boardBackground(view.board.color)}>
       <TopBar>
         <Link to="/" className="btn btn-ghost btn-small">
-          ← <span className="hide-mobile">{m.boards.myBoards}</span>
+          <ArrowLeftIcon /> <span className="hide-mobile">{m.boards.myBoards}</span>
         </Link>
         <BoardTitle
           title={view.board.title}
           onRename={(title) => actions.updateBoard.mutate({ title })}
         />
         <span className="spacer" />
-        <Popover label={m.boards.boardColor} icon="🎨">
+        <Popover label={m.boards.boardColor} icon={<PaletteIcon />}>
           <ColorPicker
             value={view.board.color}
             onChange={(color) => actions.updateBoard.mutate({ color })}
           />
         </Popover>
-        <Popover label={m.boards.superpowers} icon="⚡">
+        <Popover label={m.boards.superpowers} icon={<BoltIcon />}>
           <div className="stack" style={{ gap: 14 }}>
             {KNOWN_SUPERPOWERS.map((key) => {
               const enabled = view.superpowers.includes(key);
@@ -146,7 +147,7 @@ export function BoardPage() {
           title={m.boards.deleteBoard}
           onClick={() => setConfirmingDelete(true)}
         >
-          🗑
+          <TrashIcon />
         </button>
       </TopBar>
 

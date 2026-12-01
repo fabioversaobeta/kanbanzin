@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 interface PopoverProps {
   label: string;
-  icon: string;
+  icon: ReactNode;
   children: ReactNode;
 }
 
@@ -36,7 +36,7 @@ export function Popover({ label, icon, children }: PopoverProps) {
         aria-haspopup="true"
         onClick={() => setOpen((value) => !value)}
       >
-        <span aria-hidden="true">{icon}</span>
+        {icon}
         <span className="hide-mobile">{label}</span>
         <span className="sr-only">{label}</span>
       </button>
